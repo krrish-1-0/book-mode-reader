@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "BookMode — Full-Screen Distraction-Free Reader",
+  "version": "1.0.0",
+  "description": "Blank out everything distracting on any website (articles, docs, Wikipedia, Scribd viewer pages) and read just the book full screen.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Convert page to Book Mode (Alt+B)",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-book-mode": {
+      "suggested_key": {
+        "default": "Alt+B"
+      },
+      "description": "Toggle full-screen Book Mode on the active tab"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

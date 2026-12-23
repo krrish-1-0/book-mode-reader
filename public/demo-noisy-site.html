@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noisy Website Demo — Test Book Mode Blanking</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #e5e7eb; color: #1f2937; }
+      .top-nav {
+        background: #111827; color: #f9fafb; padding: 12px 24px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        position: sticky; top: 0; z-index: 20;
+      }
+      .top-nav a { color: #d1d5db; text-decoration: none; font-size: 13.5px; margin-right: 16px; }
+      .bm-trigger {
+        background: #d97706; color: #fff; border: none; padding: 9px 16px;
+        border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 13.5px;
+        box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);
+      }
+      .bm-trigger:hover { background: #b45309; }
+      .ad-banner {
+        background: linear-gradient(90deg, #fef3c7, #fde68a); color: #92400e;
+        text-align: center; padding: 12px; font-weight: 600; font-size: 13px;
+        border-bottom: 1px solid #f59e0b;
+      }
+      .layout {
+        max-width: 1280px; margin: 24px auto; padding: 0 20px;
+        display: grid; grid-template-columns: 220px 1fr 240px; gap: 20px;
+      }
+      .sidebar-box {
+        background: #fff; border-radius: 10px; padding: 16px;
+        border: 1px solid #d1d5db; margin-bottom: 16px; font-size: 13px;
+      }
+      .fake-ad {
+        background: #fee2e2; border: 2px dashed #ef4444; color: #991b1b;
+        padding: 20px; text-align: center; border-radius: 10px; font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .document_scroller {
+        background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
+        padding: 36px 40px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+      .book-page {
+        border: 1px solid #e5e7eb; background: #fffdf8; padding: 34px 38px;
+        border-radius: 6px; margin-bottom: 28px;
+        font-family: Georgia, 'Noto Serif Devanagari', serif;
+        line-height: 1.75; font-size: 18px;
+      }
+      .book-page h2 { margin-top: 0; color: #78350f; }
+      .page-num { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 20px; }
+      .site-footer {
+        background: #1f2937; color: #9ca3af; padding: 28px; text-align: center; margin-top: 30px; font-size: 13px;
+      }
+      .cookie-popup {
+        position: fixed; bottom: 18px; right: 18px; width: 290px; z-index: 30;
+        background: #111827; color: #fff; padding: 16px; border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.35); font-size: 12.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <div>
+        <strong style="margin-right:18px;">ClutteredDocSite.example</strong>
+        <a href="/">← Back to BookMode App</a>
+        <a href="#fake">Categories</a>
+        <a href="#fake">Trending</a>
+        <a href="#fake">Upgrade</a>
+        <a href="#fake">Upload</a>
+      </div>
+      <button class="bm-trigger" id="activate-bm">Convert to Book Mode</button>
+    </nav>
+
+    <div class="ad-banner">
+      FLASH PROMO BANNER — Imagine all these banners, sidebars, pop-ups &amp; menus blocking your book! Click &ldquo;Convert to Book Mode&rdquo; above to blank everything else out.
+    </div>
+
+    <div class="layout">
+      <aside>
+        <div class="fake-ad">SIDEBAR AD #1<br />Distracting Flashing Promo</div>
+        <div class="sidebar-box">
+          <strong>Related Documents</strong>
+          <ul style="padding-left:16px; line-height:1.8;">
+            <li>Unrelated slide deck 1</li>
+            <li>Random report 2024</li>
+            <li>Marketing brochure</li>
+            <li>Clickbait summary</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="document_scroller">
+        <div class="book-page">
+          <h2>पृष्ठ 1 — शांत पठन का अभ्यास (Demo Book)</h2>
+          <p>
+            यह एक उदाहरण वेबसाइट है जहाँ चारों ओर विज्ञापन, साइडबार, पॉप-अप और नेविगेशन बार भरे हुए हैं — बिल्कुल कई सामान्य डॉक्यूमेंट वेबसाइटों की तरह।
+          </p>
+          <p>
+            ऊपर नारंगी बटन <strong>&ldquo;Convert to Book Mode&rdquo;</strong> पर क्लिक कीजिए। देखिए कैसे पूरी वेबसाइट की हर फालतू चीज़ तुरंत <strong>ब्लैंक / गायब</strong> हो जाएगी और केवल यह पुस्तक पूर्ण स्क्रीन में सुंदर नियंत्रणों के साथ खुलेगी!
+          </p>
+          <div class="page-num">— 1 —</div>
+        </div>
+
+        <div class="book-page">
+          <h2>Page 2 — Instant Focus &amp; Controls</h2>
+          <p>
+            Once Book Mode activates on this page (or on Scribd, Wikipedia, or any article using the included Chrome/Edge Extension or Bookmarklet), every header, banner, cookie pop-up, footer, and sidebar disappears.
+          </p>
+          <p>
+            You can switch between <strong>Original Book</strong> (keeps the exact visual layout intact, ideal for Scribd &amp; PDFs) and <strong>Clean Text</strong> (re-typesets into warm serif/Devanagari pages), adjust width, zoom, night warmth, brightness, reading ruler, auto-scroll, read-aloud audio, and even click <strong>Pick Area</strong> to isolate any container on any website.
+          </p>
+          <div class="page-num">— 2 —</div>
+        </div>
+
+        <div class="book-page">
+          <h2>Page 3 — Press Esc Anytime to Restore</h2>
+          <p>
+            Nothing on the website is permanently broken. Press <strong>Esc</strong> or click <strong>Exit</strong> in the floating top toolbar to instantly restore the original website exactly as it was before.
+          </p>
+          <p>
+            Try clicking <strong>Aa</strong> in the floating toolbar to swap between Paper, Sepia, Light, Slate, and Dark themes, or press <strong>F</strong> to enter true edge-to-edge Fullscreen.
+          </p>
+          <div class="page-num">— 3 —</div>
+        </div>
+      </main>
+
+      <aside>
+        <div class="fake-ad">SIDEBAR AD #2<br />Subscribe Now!</div>
+        <div class="sidebar-box">
+          <strong>Recommended For You</strong>
+          <p style="color:#6b7280; margin:8px 0 0;">
+            Cluttered side cards that normally steal focus while you try to read a book online.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cookie-popup">
+      <strong>Cookie &amp; Newsletter Pop-up!</strong>
+      <p style="margin:6px 0 10px; color:#d1d5db;">Another distracting floating overlay that vanishes the instant Book Mode activates.</p>
+      <button style="background:#374151;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;" onclick="this.parentElement.remove()">Dismiss</button>
+    </div>
+
+    <footer class="site-footer">
+      Noisy Footer · Terms · Privacy · Careers · Sitemap · Cookie Preferences · Social Links
+    </footer>
+
+    <script>
+      document.getElementById('activate-bm').addEventListener('click', () => {
+        if (window.__BOOKMODE_EXT_INSTANCE__) {
+          window.__BOOKMODE_EXT_INSTANCE__.toggle();
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = '/bookmode-engine.js';
+        document.body.appendChild(s);
+      });
+    </script>
+  </body>
+</html>
