@@ -2713,3 +2713,10 @@ select:focus-visible {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+/* Script-aware Devanagari rhythm */
+[data-font="hi-serif"] .book-page-content, [data-font="hi-sans"] .book-page-content, :lang(hi) {
+  line-height: 1.78;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
