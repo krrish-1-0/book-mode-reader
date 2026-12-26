@@ -14,15 +14,13 @@ export default function PasteModal({ onClose, onCreate }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 style={{ margin: 0, fontFamily: 'var(--font-serif)', fontSize: 22 }}>
-            Paste Text or Chapters
-          </h3>
+        <div className="modal-head">
+          <h3 className="modal-title">Paste Text or Chapters</h3>
           <button className="icon-btn-soft" onClick={onClose} aria-label="Close">
-            <X size={16} />
+            <X size={15} strokeWidth={1.9} />
           </button>
         </div>
-        <p style={{ margin: 0, fontSize: 13.5, color: 'var(--home-ink-muted)', lineHeight: 1.5 }}>
+        <p className="modal-desc">
           Paste any Hindi or English article, notes, or book chapters below. Lines starting with
           &ldquo;Chapter 1&rdquo; or &ldquo;अध्याय 1&rdquo; are automatically split into chapters.
         </p>

@@ -126,7 +126,7 @@ export default function App() {
       author: 'BookMode Library',
       badge: 'Sample PDF',
       proxyUrl: '/sample-book.pdf',
-      coverGradient: 'linear-gradient(135deg, #7f1d1d 0%, #b45309 100%)',
+      coverGradient: 'linear-gradient(155deg, #6e3425 0%, #924b2e 55%, #b4532a 100%)',
     };
     openBook(samplePdfBook, saved?.pageIndex || 0);
     notify('Opened Sample PDF in hardcover Book Mode');
@@ -241,27 +241,18 @@ export default function App() {
             onClick={() => setView('home')}
           >
             <span className="brand-mark">
-              <BookOpen size={18} />
+              <BookOpen size={16} strokeWidth={2.1} />
             </span>
-            <span>BookMode</span>
+            <span className="brand-wordmark">BookMode</span>
           </button>
 
           <nav className="header-nav" aria-label="Primary navigation">
             <button
               type="button"
-              className="btn-primary"
-              style={{ padding: '8px 14px', borderRadius: 999, fontSize: 13 }}
-              onClick={() => quickPdfInputRef.current?.click()}
-            >
-              <FileUp size={15} />
-              <span className="nav-label">Open PDF</span>
-            </button>
-            <button
-              type="button"
               className={`nav-pill ${view === 'home' ? 'active' : ''}`}
               onClick={() => setView('home')}
             >
-              <Home size={15} />
+              <Home size={14} strokeWidth={2} />
               <span className="nav-label">Library</span>
             </button>
             <button
@@ -269,16 +260,26 @@ export default function App() {
               className={`nav-pill ${view === 'extension' ? 'active' : ''}`}
               onClick={() => setView('extension')}
             >
-              <Puzzle size={15} />
-              <span className="nav-label">Extension &amp; Bookmarklet</span>
+              <Puzzle size={14} strokeWidth={2} />
+              <span className="nav-label">Extension</span>
+            </button>
+            <span className="nav-divider" aria-hidden="true" />
+            <button
+              type="button"
+              className="btn-primary btn-header-cta"
+              onClick={() => quickPdfInputRef.current?.click()}
+            >
+              <FileUp size={14} strokeWidth={2} />
+              <span className="nav-label">Open PDF</span>
             </button>
             <button
               type="button"
               className="icon-btn-soft"
               title={`Switch to ${homeTheme === 'dark' ? 'light' : 'dark'} appearance`}
+              aria-label={`Switch to ${homeTheme === 'dark' ? 'light' : 'dark'} appearance`}
               onClick={() => setHomeTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             >
-              {homeTheme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              {homeTheme === 'dark' ? <Sun size={15} strokeWidth={2} /> : <Moon size={15} strokeWidth={2} />}
             </button>
           </nav>
         </div>

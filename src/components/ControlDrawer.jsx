@@ -18,16 +18,16 @@ import {
 } from 'lucide-react';
 
 const THEMES = [
-  { id: 'paper', label: 'Paper', bg: '#fcf8f0', ink: '#231f1a' },
-  { id: 'sepia', label: 'Sepia', bg: '#f4e8d1', ink: '#382a1c' },
-  { id: 'daylight', label: 'Light', bg: '#ffffff', ink: '#18181b' },
-  { id: 'slate', label: 'Slate', bg: '#222732', ink: '#e2e8f0' },
-  { id: 'midnight', label: 'Night', bg: '#0f1116', ink: '#d4d4d8' },
+  { id: 'paper', label: 'Paper', bg: '#fdfbf7', ink: '#24201b' },
+  { id: 'sepia', label: 'Folio', bg: '#f3e8d2', ink: '#35281b' },
+  { id: 'daylight', label: 'Light', bg: '#ffffff', ink: '#1a1816' },
+  { id: 'slate', label: 'Slate', bg: '#22262d', ink: '#e8e4dc' },
+  { id: 'midnight', label: 'Charcoal', bg: '#1c1916', ink: '#f0ebe2' },
 ];
 
 const FONTS = [
-  { id: 'serif', label: 'Serif (Lora)', css: 'var(--font-serif)' },
-  { id: 'sans', label: 'Sans (Inter)', css: 'var(--font-sans)' },
+  { id: 'serif', label: 'Newsreader', css: 'var(--font-serif)' },
+  { id: 'sans', label: 'Inter', css: 'var(--font-sans)' },
   { id: 'hi-serif', label: 'हिंदी Serif', css: 'var(--font-hi-serif)' },
   { id: 'hi-sans', label: 'हिंदी Sans', css: 'var(--font-hi-sans)' },
   { id: 'mono', label: 'Mono', css: 'var(--font-mono)' },

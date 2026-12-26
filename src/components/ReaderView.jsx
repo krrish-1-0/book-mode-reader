@@ -27,11 +27,11 @@ import TocDrawer from './TocDrawer.jsx';
 import ShortcutsModal from './ShortcutsModal.jsx';
 
 const THEME_DOTS = [
-  { id: 'paper', color: '#fcf8f0', border: '#c9bba3', label: 'Paper' },
-  { id: 'sepia', color: '#eedab9', border: '#bda277', label: 'Sepia' },
-  { id: 'daylight', color: '#ffffff', border: '#cbd5e1', label: 'Light' },
-  { id: 'slate', color: '#262c38', border: '#4b5563', label: 'Slate' },
-  { id: 'midnight', color: '#0c0e13', border: '#3f3f46', label: 'Night' },
+  { id: 'paper', color: '#fdfbf7', border: '#cec5b5', label: 'Paper' },
+  { id: 'sepia', color: '#f3e8d2', border: '#c4b192', label: 'Classic Folio' },
+  { id: 'daylight', color: '#ffffff', border: '#d4d0c8', label: 'Light' },
+  { id: 'slate', color: '#22262d', border: '#464d59', label: 'Slate' },
+  { id: 'midnight', color: '#1c1916', border: '#3d3630', label: 'Charcoal' },
 ];
 
 export default function ReaderView({
@@ -574,8 +574,7 @@ export default function ReaderView({
             title="Previous page (Left Arrow / Wheel Up)"
             aria-label="Previous page"
           >
-            <ChevronLeft size={28} strokeWidth={2.2} />
-            <span className="arrow-label">Prev</span>
+            <ChevronLeft size={22} strokeWidth={1.8} />
           </button>
           <button
             type="button"
@@ -585,8 +584,7 @@ export default function ReaderView({
             title="Next page (Right Arrow / Space / Wheel Down)"
             aria-label="Next page"
           >
-            <ChevronRight size={28} strokeWidth={2.2} />
-            <span className="arrow-label">Next</span>
+            <ChevronRight size={22} strokeWidth={1.8} />
           </button>
         </>
       )}
@@ -697,8 +695,8 @@ export default function ReaderView({
             <span style={{ color: 'var(--r-ink-muted)' }}>/ {totalPages}</span>
           </form>
 
-          <span style={{ fontSize: 12, color: 'var(--r-ink-muted)', whiteSpace: 'nowrap' }}>
-            {progressPercent}%{minsLeft ? ` · ~${minsLeft} min left` : ''}
+          <span className="hud-progress-meta tabular">
+            {progressPercent}%{minsLeft ? ` · ${minsLeft} min left` : ''}
           </span>
 
           {settings.layout !== 'scroll' && (

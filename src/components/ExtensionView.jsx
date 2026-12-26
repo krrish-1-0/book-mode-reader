@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Copy, Check, Download, Puzzle, Sparkles, Play } from 'lucide-react';
+import { BookOpen, Copy, Check, Download, Play } from 'lucide-react';
 import { getBookmarkletHref } from '../utils/bookmarkletBuilder.js';
 
-const EXTENSION_PATH = 'C:\\Users\\kapta\\.gemini\\antigravity\\scratch\\book-mode-reader\\extension';
+const EXTENSION_PATH = 'C:\\Users\\kapta\\GitHub\\book-mode-reader\\extension';
 
 export default function ExtensionView({ onNotify }) {
   const bookmarkletHref = useMemo(() => getBookmarkletHref(), []);
@@ -32,55 +32,53 @@ export default function ExtensionView({ onNotify }) {
   };
 
   return (
-    <main className="home-main" style={{ maxWidth: 900 }}>
-      <section className="hero-block" style={{ marginBottom: 34 }}>
+    <main className="home-main ext-main">
+      <section className="hero-block ext-hero">
         <div className="hero-eyebrow">
-          <Sparkles size={13} />
-          Works on Scribd, Wikipedia, blogs, docs &amp; ANY site
+          <span className="eyebrow-dot" aria-hidden="true" />
+          Scribd, Wikipedia, essays &amp; any open tab
         </div>
-        <h1 className="hero-title" style={{ fontSize: 'clamp(28px, 4.2vw, 42px)' }}>
-          1-Click Book Mode on Any Open Website
+        <h1 className="hero-title ext-hero-title">
+          One-click Book Mode on any live website.
         </h1>
         <p className="hero-subtitle">
-          Open any website in Chrome, Edge, Brave, or Firefox. Click <strong>BookMode</strong> —
-          everything else on the page goes blank and just the book expands full screen with easy
-          controls, themes, zoom, reading ruler, auto-scroll, and <strong>Pick Area</strong>.
+          Open any page in Chrome, Edge, Brave, or Firefox. Click <strong>BookMode</strong> —
+          everything else fades away so only the book fills your screen with themes, zoom, reading
+          ruler, auto-scroll, and <strong>Pick Area</strong>.
         </p>
         <div className="quick-actions">
           <a href="/demo-noisy-site.html" className="btn-primary">
-            <Play size={15} /> Try Live Demo (Cluttered Website → Book Mode)
+            <Play size={14} strokeWidth={2} /> Try Live Demo
           </a>
         </div>
       </section>
 
       {/* Option 1: Chrome / Edge Extension */}
       <section className="ext-card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-          <Puzzle size={22} style={{ color: 'var(--home-accent)' }} />
-          <h2 style={{ margin: 0 }}>Option 1: Chrome / Edge / Brave Extension (Recommended)</h2>
+        <div className="ext-card-head">
+          <span className="how-step">01</span>
+          <h2>Chrome, Edge &amp; Brave Extension</h2>
         </div>
         <p>
-          Already built and ready inside this project folder. Gives you a permanent toolbar button
-          and shortcut (<code>Alt+B</code>) that turns ANY website you are viewing into full-screen
-          Book Mode.
+          Bundled inside this repository with a toolbar button and shortcut (<code>Alt+B</code>)
+          that turns any active tab into full-screen Book Mode.
         </p>
 
-        <div className="code-path-box" style={{ marginBottom: 14 }}>
+        <div className="code-path-box">
           <span>{EXTENSION_PATH}</span>
           <button
             type="button"
-            className="btn-secondary"
-            style={{ padding: '6px 12px', fontSize: 12.5, flexShrink: 0 }}
+            className="btn-secondary btn-compact"
             onClick={copyExtPath}
           >
-            {copiedPath ? <Check size={14} /> : <Copy size={14} />}
+            {copiedPath ? <Check size={13} /> : <Copy size={13} />}
             {copiedPath ? 'Copied' : 'Copy Path'}
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 14 }}>
+        <div className="ext-actions-row">
           <a href="/bookmode-extension.zip" className="btn-primary" download="bookmode-extension.zip">
-            <Download size={16} /> Download Extension (.zip)
+            <Download size={15} strokeWidth={2} /> Download Extension (.zip)
           </a>
         </div>
 
@@ -90,32 +88,31 @@ export default function ExtensionView({ onNotify }) {
             browser.
           </li>
           <li>
-            Turn ON <strong>Developer mode</strong> (top-right toggle).
+            Enable <strong>Developer mode</strong> in the top-right corner.
           </li>
           <li>
-            Click <strong>Load unpacked</strong> and select the folder path copied above (or unzip
-            the downloaded file and pick that folder).
+            Click <strong>Load unpacked</strong> and choose the folder path above (or unzip the
+            downloaded archive and select that folder).
           </li>
           <li>
-            Open any website (for example Scribd, Wikipedia, or an article), click the{' '}
-            <strong>BookMode</strong> icon (or press <code>Alt+B</code>) — everything else goes
-            blank and the book fills your screen!
+            Open any website (Scribd, Wikipedia, or a long article), click the{' '}
+            <strong>BookMode</strong> icon (or press <code>Alt+B</code>) to clear the page.
           </li>
         </ol>
       </section>
 
       {/* Option 2: Instant Bookmarklet */}
       <section className="ext-card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-          <BookOpen size={22} style={{ color: 'var(--home-accent)' }} />
-          <h2 style={{ margin: 0 }}>Option 2: Instant Bookmarklet (No Install Needed)</h2>
+        <div className="ext-card-head">
+          <span className="how-step">02</span>
+          <h2>Instant Bookmarklet (No Install)</h2>
         </div>
         <p>
-          Drag the button below directly onto your browser&rsquo;s Bookmarks Bar. Works in Chrome,
-          Edge, Brave, Safari, and Firefox.
+          Drag the button below onto your Bookmarks Bar. Works across Chrome, Edge, Brave, Safari,
+          and Firefox.
         </p>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+        <div className="ext-actions-row">
           <a
             href={bookmarkletHref}
             className="bookmarklet-drag"
@@ -125,40 +122,38 @@ export default function ExtensionView({ onNotify }) {
             }}
             title="Drag me to your Bookmarks Bar"
           >
-            <BookOpen size={17} /> Convert to Book Mode
+            <BookOpen size={15} strokeWidth={2} /> Convert to Book Mode
           </a>
 
           <button type="button" className="btn-secondary" onClick={copyBookmarklet}>
-            {copiedCode ? <Check size={15} /> : <Copy size={15} />}
-            {copiedCode ? 'Copied Code!' : 'Copy Bookmarklet Code'}
+            {copiedCode ? <Check size={14} /> : <Copy size={14} />}
+            {copiedCode ? 'Copied Code' : 'Copy Code'}
           </button>
         </div>
 
         <ol className="step-list">
           <li>
-            Press <code>Ctrl+Shift+B</code> to show your Bookmarks Bar if it is hidden.
+            Press <code>Ctrl+Shift+B</code> to reveal your Bookmarks Bar if hidden.
           </li>
           <li>
-            Drag <strong>Convert to Book Mode</strong> onto the bar (or copy the code and paste it
+            Drag <strong>Convert to Book Mode</strong> onto the bar (or copy and paste the code
             into a new bookmark&rsquo;s URL field).
           </li>
           <li>
-            Visit any website and click the bookmark to toggle Book Mode on/off. If the page has a
-            custom viewer, click <strong>Pick Area</strong> and click the book frame — everything
-            else goes blank!
+            Click the bookmark on any page to toggle Book Mode. For custom viewers, choose{' '}
+            <strong>Pick Area</strong> and click the book container.
           </li>
         </ol>
       </section>
 
       {/* Honest note */}
-      <section className="ext-card" style={{ marginBottom: 0 }}>
-        <h2 style={{ fontSize: 18 }}>Important Note on Paywalled / Login Pages</h2>
+      <section className="ext-card ext-card-note">
+        <h2 className="ext-note-title">A note on logins &amp; paywalled pages</h2>
         <p style={{ marginBottom: 0 }}>
-          BookMode only reorganizes and blanks distracting elements on content that is already
-          visible in your own browser tab. It does not bypass logins, paywalls, CAPTCHAs, or website
-          download restrictions. For books you already own as PDF, EPUB, TXT, or Markdown files,
-          upload them on the main page for full offline 2-page spread spreads, Hindi/English font
-          control, search, and read-aloud audio.
+          BookMode only simplifies content that is already visible in your own browser tab. It does
+          not bypass logins, paywalls, CAPTCHAs, or download restrictions. For PDF, EPUB, TXT, or
+          Markdown files you already own, import them on the Library page for offline two-page
+          spreads, Hindi &amp; English fonts, search, and read-aloud.
         </p>
       </section>
     </main>
