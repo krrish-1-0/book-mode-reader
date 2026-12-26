@@ -301,6 +301,22 @@ export async function loadBookFromUrl(rawInput) {
   }
 
   const res = await fetch(`/api/extract?url=${encodeURIComponent(url)}`);
+  const contentType = res.headers.get('content-type') || '';
+  if (!res.ok) {
+    let errMsg = `Could not load that URL (HTTP ${res.status}).`;
+    if (contentType.includes('application/json')) {
+      try {
+        const errData = await res.json();
+        if (errData?.message) errMsg = errData.message;
+      } catch {
+        // Fallback to HTTP status message
+      }
+    }
+    throw new Error(errMsg);
+  }
+  if (!contentType.includes('application/json')) {
+    throw new Error('The extractor returned an unexpected response. Try pasting the text directly.');
+  }
   const data = await res.json();
 
   if (!data.ok) {
