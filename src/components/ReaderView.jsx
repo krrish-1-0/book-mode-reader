@@ -432,6 +432,16 @@ export default function ReaderView({
         if (e.clientY < 68 || e.clientY > window.innerHeight - 68) pokeHud();
       }}
     >
+      {/* Sleek hairline reading progress bar */}
+      {!isScribd && (
+        <div className="reader-progress-track" aria-hidden="true">
+          <div
+            className="reader-progress-fill"
+            style={{ width: `${Math.min(100, Math.round(((currentPage + 1) / Math.max(1, totalPages)) * 100))}%` }}
+          />
+        </div>
+      )}
+
       {/* Ambient outer sanctuary corner flourishes */}
       <span className="desk-ornament tl" aria-hidden="true" />
       <span className="desk-ornament tr" aria-hidden="true" />
