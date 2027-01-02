@@ -2720,3 +2720,8 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* === 2027 Studio Redesign: Nordic Archival Paper & Forest Ink === */
+:root { --home-bg: #f5f2eb; --home-surface: #fdfcf9; --home-ink: #1a1f1c; --home-ink-muted: #545e58; --home-accent: #1b5e4a; --home-accent-hover: #144939; --home-accent-soft: rgba(27, 94, 74, 0.10); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
